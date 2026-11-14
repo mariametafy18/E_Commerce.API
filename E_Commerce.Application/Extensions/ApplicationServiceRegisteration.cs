@@ -1,0 +1,13 @@
+﻿using Microsoft.Extensions.DependencyInjection;
+
+namespace E_Commerce.Application.Extensions
+{
+    public static class ApplicationServiceRegisteration
+    {
+        public static IServiceCollection AddApplicationService(this IServiceCollection services)
+        {
+            services.AddAutoMapper(c => { }, typeof(ApplicationServiceRegisteration).Assembly);
+            return services;
+        }
+    }
+}

@@ -1,4 +1,7 @@
-﻿using E_Commerce.Infrastructure.Data.Contexts;
+﻿using E_Commerce.Domain.Contracts;
+using E_Commerce.Infrastructure.Data.Contexts;
+using E_Commerce.Infrastructure.DataSeeding;
+using E_Commerce.Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -13,6 +16,10 @@ public static class InfrastructureRegisteration
         {
             options.UseSqlServer(configuration.GetConnectionString("DefaultConnection"));
         });
+
+       services.AddKeyedScoped<IDataSeeder, CatalogDataSeeder>("Catalog");
+        services.AddScoped<IUnitOfWork, UnitOfWork>();
+        //services.AddScoped<typeof(IGenericRepository<>), typeof(GenericRepository<>) > ();
         return services;
     }
 }

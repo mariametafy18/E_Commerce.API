@@ -1,0 +1,48 @@
+﻿using AutoMapper;
+using E_Commerce.Application.Common;
+using E_Commerce.Application.Contracts;
+using E_Commerce.Application.DTOs.Products;
+using E_Commerce.Domain.Contracts;
+using E_Commerce.Domain.Entities;
+
+namespace E_Commerce.Application.Services;
+
+public class ProductService : IProductService
+{
+    private readonly IUnitOfWork unitOfWork;
+    private readonly IMapper mapper;
+
+    public ProductService(IUnitOfWork unitOfWork, IMapper mapper)
+    {
+        this.unitOfWork = unitOfWork;
+        this.mapper = mapper;
+    }
+    public async Task<Result<IReadOnlyList<BrandDto>>> GetAllBrandsAsync()
+    {
+        var brands = await unitOfWork.GetRepository<ProductBrand, int>().GetAllAsync();
+        var data = mapper.Map<IReadOnlyList<BrandDto>>(brands);
+
+        //return data;
+        return Result<IReadOnlyList<BrandDto>>.Ok(data);
+    }
+
+    public async Task<Result<IReadOnlyList<ProductDto>>> GetAllProductsAsync()
+    {
+        var products = mapper.Map<IReadOnlyList<ProductDto>>(await unitOfWork.GetRepository<Product, int>().GetAllAsync());
+        return Result<IReadOnlyList<ProductDto>>.Ok(products);
+    }
+
+    public async Task<Result<IReadOnlyList<TypeDto>>> GetAllTypesAsync()
+    {
+        var types = mapper.Map<IReadOnlyList<TypeDto>>(await unitOfWork.GetRepository<ProductType, int>().GetAllAsync());
+        return Result<IReadOnlyList<TypeDto>>.Ok(types);
+    }
+
+    public async Task<Result<ProductDto>> GetProductByIdAsync(int id)
+    {
+        var product = await unitOfWork.GetRepository<Product, int>().GetByIdAsync(id);
+        if (product == null)
+            return Result<ProductDto>.Fail(Error.NotFound("Product.NotFound", $"Product eith Id : {id} id not found"));
+        return mapper.Map<ProductDto>(product);
+    }
+}
