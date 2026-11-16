@@ -1,6 +1,9 @@
 using E_Commerce.API.Extensions;
 using E_Commerce.Application.Extensions;
 using E_Commerce.Infrastructure.Extensions;
+using Microsoft.Extensions.FileProviders;
+using System.Security.Policy;
+using static E_Commerce.Application.Profiles.PictureUrlResolver;
 namespace E_Commerce.API
 {
     public class Program
@@ -13,6 +16,7 @@ namespace E_Commerce.API
 
             builder.Services.AddControllers();
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
+            builder.Services.Configure<UrlSetting>(builder.Configuration.GetSection("UrlSetting"));
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
             builder.Services.RegisterInfrastructure(builder.Configuration);
@@ -27,7 +31,12 @@ namespace E_Commerce.API
                 app.UseSwagger();
                 app.UseSwaggerUI();
             }
+            app.UseStaticFiles(new StaticFileOptions()
+            {
+                FileProvider = new PhysicalFileProvider(Path.Combine(builder.Environment.ContentRootPath, "Files")),
+                RequestPath = "/Files"
 
+            });
             app.UseHttpsRedirection();
 
             app.UseAuthorization();
