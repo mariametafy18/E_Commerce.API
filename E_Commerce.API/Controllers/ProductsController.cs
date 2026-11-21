@@ -17,9 +17,9 @@ namespace E_Commerce.API.Controllers
         //BaseUrl/api/Products(controllertName)
         //Get(verb)
         [HttpGet]
-        public async Task<ActionResult<IReadOnlyList<ProductDto>>> GetAllProducts()
+        public async Task<ActionResult<IReadOnlyList<ProductDto>>> GetAllProducts([FromQuery]ProductQueryParams queryParams)
         {
-            var result = await _productService.GetAllProductsAsync();
+            var result = await _productService.GetAllProductsAsync(queryParams);
 
             return ToActionResult(result);
 
