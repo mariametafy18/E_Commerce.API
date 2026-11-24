@@ -1,5 +1,5 @@
 ﻿using E_Commerce.Application.Common;
-using E_Commerce.Domain.Entities;
+using E_Commerce.Domain.Entities.Product;
 
 namespace E_Commerce.Application.Specifications;
 
@@ -31,6 +31,7 @@ public class ProductWithTypeAndBrand : BaseSpecification<Product, int>
                 AddOrderBy(x => x.Id);
                 break;
         }
+        AddPagination(queryParams.PageSize, queryParams.PageIndex);
     }
     public ProductWithTypeAndBrand(int id) : base(x => x.Id == id)
     {

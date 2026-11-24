@@ -10,10 +10,19 @@ namespace E_Commerce.Application.Specifications
         public Expression<Func<TEntity, bool>> Criteria { get; private set; }
         public Expression<Func<TEntity, object>> Orderby { get; private set; }
         public Expression<Func<TEntity, object>> OrderbyDesc { get; private set; }
+        public int Take { get; private set; }
+        public int Skip { get; private set; }
+        public bool IsPaginated { get; private set; }
 
         protected BaseSpecification(Expression<Func<TEntity, bool>> condition)
         {
             Criteria = condition;
+        }
+        protected void AddPagination(int pageSize, int pageIndex)
+        {
+            IsPaginated = true;
+            Take = pageSize;
+            Skip = (pageIndex - 1) * pageSize;
         }
         protected void AddOrderBy(Expression<Func<TEntity, object>> OrderByExpression)
         {

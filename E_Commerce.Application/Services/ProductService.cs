@@ -4,7 +4,7 @@ using E_Commerce.Application.Contracts;
 using E_Commerce.Application.DTOs.Products;
 using E_Commerce.Application.Specifications;
 using E_Commerce.Domain.Contracts;
-using E_Commerce.Domain.Entities;
+using E_Commerce.Domain.Entities.Product;
 
 namespace E_Commerce.Application.Services;
 
@@ -27,12 +27,14 @@ public class ProductService : IProductService
         return Result<IReadOnlyList<BrandDto>>.Ok(data);
     }
 
-    public async Task<Result<IReadOnlyList<ProductDto>>> GetAllProductsAsync(ProductQueryParams queryParams)
+    public async Task<Result<PaginatedResult<ProductDto>>> GetAllProductsAsync(ProductQueryParams queryParams)
     {
         var spec = new ProductWithTypeAndBrand(queryParams);
-
+        var specCount = new ProductCountSpecification(queryParams);
+        var Count = await unitOfWork.GetRepository<Product, int>().CountAsync(specCount);
         var products = mapper.Map<IReadOnlyList<ProductDto>>(await unitOfWork.GetRepository<Product, int>().GetAllAsync(spec));
-        return Result<IReadOnlyList<ProductDto>>.Ok(products);
+        var result = new PaginatedResult<ProductDto>(queryParams.PageIndex, queryParams.PageSize, Count, products);
+        return Result<PaginatedResult<ProductDto>>.Ok(result);
     }
 
     public async Task<Result<IReadOnlyList<TypeDto>>> GetAllTypesAsync()

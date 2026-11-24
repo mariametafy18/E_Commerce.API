@@ -17,7 +17,7 @@ public class UnitOfWork : IUnitOfWork
     {
         var typeName = typeof(TEntity).Name;
         if (repos.TryGetValue(typeName, out var repo))
-            return (IGenericRepository<TEntity, TKey>) repos;
+            return (IGenericRepository<TEntity, TKey>) repo;
 
         else
         {

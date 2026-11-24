@@ -23,6 +23,9 @@ public class SpecificationEvaluator
            
             if(spec.OrderbyDesc != null)
                 query = query.OrderByDescending(spec.OrderbyDesc);
+
+            if(spec.IsPaginated)
+                query = query.Skip(spec.Skip).Take(spec.Take);
         
         }
         return query;

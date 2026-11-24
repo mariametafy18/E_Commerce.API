@@ -1,4 +1,4 @@
-﻿using E_Commerce.Domain.Entities;
+﻿using E_Commerce.Domain.Entities.Product;
 using Microsoft.EntityFrameworkCore;
 
 namespace E_Commerce.Infrastructure.Data.Configurations

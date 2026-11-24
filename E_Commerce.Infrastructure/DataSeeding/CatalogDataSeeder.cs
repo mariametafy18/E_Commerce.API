@@ -1,6 +1,6 @@
 ﻿using E_Commerce.Domain.Contracts;
-using E_Commerce.Domain.Entities;
 using E_Commerce.Domain.Entities.Common;
+using E_Commerce.Domain.Entities.Product;
 using E_Commerce.Infrastructure.Data.Contexts;
 using Microsoft.EntityFrameworkCore;
 using System.Text.Json;

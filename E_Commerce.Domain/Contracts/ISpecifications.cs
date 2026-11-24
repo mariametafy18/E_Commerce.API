@@ -9,4 +9,7 @@ public interface ISpecifications<TEntity, TKey> where TEntity : BaseEntity<TKey>
     Expression<Func<TEntity, bool>> Criteria { get; }
     Expression<Func<TEntity, object>> Orderby { get; }
     Expression<Func<TEntity, object>> OrderbyDesc { get; }
+    public int Take { get; }
+    public int Skip { get; }
+    public bool IsPaginated { get; }
 }

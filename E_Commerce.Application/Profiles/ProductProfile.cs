@@ -1,6 +1,6 @@
 ﻿using AutoMapper;
 using E_Commerce.Application.DTOs.Products;
-using E_Commerce.Domain.Entities;
+using E_Commerce.Domain.Entities.Product;
 
 namespace E_Commerce.Application.Profiles;
 
