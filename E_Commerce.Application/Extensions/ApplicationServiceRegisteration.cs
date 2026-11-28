@@ -11,6 +11,7 @@ namespace E_Commerce.Application.Extensions
             services.AddAutoMapper(c => { }, typeof(ApplicationServiceRegisteration).Assembly);
             services.AddScoped<IProductService, ProductService>();
             services.AddScoped<IBasketService, BasketService>();
+            services.AddScoped<IAuthenticationService, AuthenticationService>();
             services.AddSingleton<ICacheService, CacheService>();
             return services;
         }
