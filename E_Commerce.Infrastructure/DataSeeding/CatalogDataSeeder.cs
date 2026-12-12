@@ -1,5 +1,6 @@
 ﻿using E_Commerce.Domain.Contracts;
 using E_Commerce.Domain.Entities.Common;
+using E_Commerce.Domain.Entities.Orders;
 using E_Commerce.Domain.Entities.Product;
 using E_Commerce.Infrastructure.Data.Contexts;
 using Microsoft.EntityFrameworkCore;
@@ -22,6 +23,7 @@ public class CatalogDataSeeder(ECommerceDbContext dbContext) : IDataSeeder
             await SeedIfEmpty<ProductBrand, int>(seedRoot, "brands.json");
             await SeedIfEmpty<ProductType, int>(seedRoot, "types.json");
             await SeedIfEmpty<Product, int>(seedRoot, "products.json");
+            await SeedIfEmpty<DeliveryMethod, int>(seedRoot, "delivery.json");
 
             await dbContext.SaveChangesAsync();
         }

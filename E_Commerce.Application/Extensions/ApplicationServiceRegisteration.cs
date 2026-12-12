@@ -13,6 +13,7 @@ namespace E_Commerce.Application.Extensions
             services.AddScoped<IBasketService, BasketService>();
             services.AddScoped<IAuthenticationService, AuthenticationService>();
             services.AddSingleton<ICacheService, CacheService>();
+            services.AddScoped<IOrderService, OrderService>();
             return services;
         }
     }

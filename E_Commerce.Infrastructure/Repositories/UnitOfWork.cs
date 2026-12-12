@@ -1,6 +1,7 @@
 ﻿using E_Commerce.Domain.Contracts;
 using E_Commerce.Domain.Entities.Common;
 using E_Commerce.Infrastructure.Data.Contexts;
+using Microsoft.EntityFrameworkCore;
 
 namespace E_Commerce.Infrastructure.Repositories;
 
@@ -27,8 +28,8 @@ public class UnitOfWork : IUnitOfWork
         }
     }
 
-    public Task<int> SaveChangerAsync()
+    public async Task<int> SaveChangerAsync()
     {
-        throw new NotImplementedException();
+        return await dbContext.SaveChangesAsync();
     }
 }

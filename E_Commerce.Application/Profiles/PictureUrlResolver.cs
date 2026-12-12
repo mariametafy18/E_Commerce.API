@@ -7,6 +7,7 @@ namespace E_Commerce.Application.Profiles
 {
     public class PictureUrlResolver : IValueResolver<Product, ProductDto, string>
     {
+
         private readonly UrlSetting urlSetting;
 
         public PictureUrlResolver(IOptions<UrlSetting> options)
